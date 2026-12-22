@@ -5,6 +5,16 @@ Industrial IoT and automation engineer in Hyderabad. I spent over ten years on t
 **Currently:** IIoT Application Engineer at eLT Edge
 **Work with:** Mitsubishi FX5U / MR-JE, Siemens TIA Portal (S7-1200/1500), multi-brand drives, Modbus, Profinet, BACnet, OPC UA, MQTT, Node-RED, AWS IoT Core, Python
 
+**My platform: industrial-backend (private)**
+
+The backend and dashboard I built and run for live plant data. The repo is private because it handles production data from running plants.
+- Receives machine data over MQTT from Node-RED gateways at each plant, through a VPN
+- Stores it in PostgreSQL and shows which machines are running, their OEE, why they stopped, and whether the data can be trusted
+- Manages gateway certificates and VPN access, and sends phone alerts
+- Ships through GitHub Actions: tests and a secret scan on every push; a release tag builds the Docker image, checks it next to production, swaps it in and rolls back on its own if it is unhealthy
+
+Built with Node.js, PostgreSQL, MQTT, Docker, systemd and OpenVPN on Oracle Cloud.
+
 **Gateways and protocols**
 - [protoprobe](https://github.com/pratik-kadam-automation/protoprobe): desktop tool that talks to PLCs over Modbus, S7, SLMP, OPC UA and BACnet, finds live tags and exports gateway config
 - [nodered-gateway-reference](https://github.com/pratik-kadam-automation/nodered-gateway-reference): my config-driven Node-RED standard for PUSR M300 gateways, with a watch-only MQTT monitor
